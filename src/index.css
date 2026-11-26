@@ -3,20 +3,20 @@
 @tailwind utilities;
 
 @layer base {
-  /* Retro console palette: warm phosphor-amber on charcoal. Channels only, so Tailwind can apply alpha. */
+  /* Deep navy & teal palette (#0B132B, #1C2541, #3A506B, #5BC0BE). Channels only, so Tailwind can apply alpha. */
   :root {
-    --bg-canvas: 17 16 13;        /* #11100d */
-    --bg-surface: 24 22 18;       /* #181612 */
-    --bg-elevated: 33 30 24;      /* #211e18 */
-    --border-subtle: 46 42 34;    /* #2e2a22 */
-    --border-hover: 78 70 56;     /* #4e4638 */
-    --text-primary: 236 228 208;  /* #ece4d0 */
-    --text-secondary: 182 172 150;/* #b6ac96 */
-    --text-muted: 140 131 112;    /* #8c8370 */
-    --accent: 143 214 148;          /* #ffb000 amber phosphor */
-    --accent-fg: 26 18 6;         /* #1a1206 */
-    --ok: 143 214 148;            /* #8fd694 phosphor green */
-    --shadow-hard: 0 0 0;
+    --bg-canvas: 11 19 43;         /* #0B132B */
+    --bg-surface: 28 37 65;        /* #1C2541 */
+    --bg-elevated: 39 52 86;       /* #273456 */
+    --border-subtle: 42 57 84;     /* #2A3954 */
+    --border-hover: 58 80 107;     /* #3A506B */
+    --text-primary: 236 244 249;   /* #ECF4F9 */
+    --text-secondary: 179 197 216; /* #B3C5D8 */
+    --text-muted: 134 157 184;     /* #869DB8 */
+    --accent: 91 192 190;          /* #5BC0BE */
+    --accent-fg: 11 19 43;         /* #0B132B */
+    --ok: 91 192 190;              /* #5BC0BE */
+    --shadow-hard: 5 9 22;         /* #050916 */
     color-scheme: dark;
   }
 

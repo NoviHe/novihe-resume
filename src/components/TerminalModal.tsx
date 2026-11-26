@@ -246,7 +246,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose })
         aria-modal="true"
         aria-label="Terminal"
         onClick={(e) => e.stopPropagation()}
-        className="window scanlines flex h-[85vh] w-full max-w-3xl flex-col overflow-hidden bg-[#0d0c09] font-mono text-[13px] leading-relaxed sm:h-[540px]"
+        className="window scanlines flex h-[85vh] w-full max-w-3xl flex-col overflow-hidden bg-[#070d1f] font-mono text-[13px] leading-relaxed sm:h-[540px]"
       >
         <div className="flex items-center justify-between border-b border-line-strong bg-elevated py-1.5 pl-4 pr-2">
           <span className="text-xs text-ink-3">novi@portfolio: ~</span>
