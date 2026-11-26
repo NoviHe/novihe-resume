@@ -1,4 +1,6 @@
 /** @type {import('tailwindcss').Config} */
+const token = (name) => `rgb(var(${name}) / <alpha-value>)`;
+
 export default {
   content: [
     "./index.html",
@@ -7,48 +9,39 @@ export default {
   theme: {
     extend: {
       colors: {
-        cyber: {
-          bg: '#07090e',
-          surface: '#0d111b',
-          card: '#121726',
-          border: '#1f2b48',
-          cyan: '#00f0ff',
-          pink: '#ff007f',
-          green: '#00ff66',
-          yellow: '#fcee0a',
-          purple: '#9d4edd',
-          text: '#c9d1d9',
-          muted: '#62728b',
-        }
+        canvas: token('--bg-canvas'),
+        surface: token('--bg-surface'),
+        elevated: token('--bg-elevated'),
+        line: token('--border-subtle'),
+        'line-strong': token('--border-hover'),
+        ink: token('--text-primary'),
+        'ink-2': token('--text-secondary'),
+        'ink-3': token('--text-muted'),
+        accent: token('--accent'),
+        'accent-fg': token('--accent-fg'),
+        ok: token('--ok'),
       },
       fontFamily: {
-        mono: ['"Share Tech Mono"', '"JetBrains Mono"', 'Consolas', 'monospace'],
-        display: ['"Orbitron"', '"Share Tech Mono"', 'sans-serif'],
-        pixel: ['"VT323"', 'monospace'],
+        sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'Consolas', 'monospace'],
       },
-      boxShadow: {
-        'neon-cyan': '0 0 10px rgba(0, 240, 255, 0.5), 0 0 25px rgba(0, 240, 255, 0.2)',
-        'neon-pink': '0 0 10px rgba(255, 0, 127, 0.5), 0 0 25px rgba(255, 0, 127, 0.2)',
-        'neon-green': '0 0 10px rgba(0, 255, 102, 0.5), 0 0 25px rgba(0, 255, 102, 0.2)',
-        'neon-yellow': '0 0 10px rgba(252, 238, 10, 0.5), 0 0 25px rgba(252, 238, 10, 0.2)',
-        'cyber-inset': 'inset 0 0 15px rgba(0, 240, 255, 0.15)',
+      borderRadius: {
+        sm: '2px',
+        md: '3px',
+        lg: '4px',
       },
-      animation: {
-        'scanline': 'scanline 8s linear infinite',
-        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'glitch': 'glitch 2s infinite',
-        'grid-scroll': 'gridScroll 20s linear infinite',
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.23, 1, 0.32, 1)',
       },
       keyframes: {
-        scanline: {
-          '0%': { transform: 'translateY(-100%)' },
-          '100%': { transform: 'translateY(1000%)' },
+        blink: {
+          '0%, 49%': { opacity: '1' },
+          '50%, 100%': { opacity: '0' },
         },
-        gridScroll: {
-          '0%': { backgroundPosition: '0 0' },
-          '100%': { backgroundPosition: '0 40px' },
-        }
-      }
+      },
+      animation: {
+        blink: 'blink 1.1s steps(1) infinite',
+      },
     },
   },
   plugins: [],

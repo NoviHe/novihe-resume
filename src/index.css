@@ -3,140 +3,202 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    background-color: #07090e;
-    color: #c9d1d9;
-    background-image: 
-      radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.08), transparent 45%),
-      linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
-    background-size: 100% 100%, 36px 36px, 36px 36px;
-    background-position: 0 0, -1px -1px, -1px -1px;
+  /* Retro console palette: warm phosphor-amber on charcoal. Channels only, so Tailwind can apply alpha. */
+  :root {
+    --bg-canvas: 17 16 13;        /* #11100d */
+    --bg-surface: 24 22 18;       /* #181612 */
+    --bg-elevated: 33 30 24;      /* #211e18 */
+    --border-subtle: 46 42 34;    /* #2e2a22 */
+    --border-hover: 78 70 56;     /* #4e4638 */
+    --text-primary: 236 228 208;  /* #ece4d0 */
+    --text-secondary: 182 172 150;/* #b6ac96 */
+    --text-muted: 140 131 112;    /* #8c8370 */
+    --accent: 143 214 148;          /* #ffb000 amber phosphor */
+    --accent-fg: 26 18 6;         /* #1a1206 */
+    --ok: 143 214 148;            /* #8fd694 phosphor green */
+    --shadow-hard: 0 0 0;
+    color-scheme: dark;
   }
 
-  /* Custom Cyber Scrollbar */
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    background: rgb(var(--accent));
+    color: rgb(var(--accent-fg));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea {
+    caret-color: rgb(var(--accent));
+  }
+
   ::-webkit-scrollbar {
-    width: 7px;
-    height: 7px;
+    width: 12px;
+    height: 12px;
   }
   ::-webkit-scrollbar-track {
-    background: #07090e;
-    border-left: 1px solid #141b2d;
+    background: rgb(var(--bg-canvas));
   }
   ::-webkit-scrollbar-thumb {
-    background: #00f0ff;
-    box-shadow: 0 0 8px #00f0ff;
+    background: rgb(var(--border-subtle));
+    border: 3px solid rgb(var(--bg-canvas));
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #ff007f;
-    box-shadow: 0 0 10px #ff007f;
+    background: rgb(var(--border-hover));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0ms !important;
+      animation: none !important;
+    }
   }
 }
 
-/* CRT Scanlines Overlay */
-.scanlines-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9999;
-  background: linear-gradient(
-    rgba(18, 16, 16, 0) 50%, 
-    rgba(0, 0, 0, 0.35) 50%
-  );
-  background-size: 100% 4px;
-  opacity: 0.55;
-}
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-10;
+  }
 
-/* Cyber Angled Cut Corners */
-.clip-cyber-corner {
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
-}
+  .section {
+    @apply border-t border-line py-20 sm:py-24;
+  }
 
-.clip-cyber-tag {
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-}
+  .section-title {
+    @apply font-mono text-xl font-medium tracking-tight text-ink sm:text-2xl;
+  }
 
-.clip-cyber-btn {
-  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-}
+  /* Buttons: square keycaps with a hard offset shadow that collapses on press. */
+  .btn {
+    @apply inline-flex min-h-10 select-none items-center justify-center gap-2 rounded-sm border px-4 font-mono text-[13px] font-medium;
+    box-shadow: 3px 3px 0 0 rgb(var(--shadow-hard));
+    transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out,
+      transform 60ms ease-out, box-shadow 60ms ease-out;
+  }
+  .btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 0 rgb(var(--shadow-hard));
+  }
+  .btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 0 rgb(var(--shadow-hard));
+  }
+  .btn:disabled {
+    @apply pointer-events-none opacity-50;
+  }
 
-/* Retro HUD grid effect */
-.cyber-hud-border {
-  border: 1px solid #1f2b48;
-  position: relative;
-}
-.cyber-hud-border::before {
-  content: '';
-  position: absolute;
-  top: -2px;
-  left: -2px;
-  width: 8px;
-  height: 8px;
-  border-top: 2px solid #00f0ff;
-  border-left: 2px solid #00f0ff;
-}
-.cyber-hud-border::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  right: -2px;
-  width: 8px;
-  height: 8px;
-  border-bottom: 2px solid #00f0ff;
-  border-right: 2px solid #00f0ff;
-}
+  .btn-primary {
+    @apply btn border-accent bg-accent text-accent-fg hover:brightness-110;
+  }
 
-/* Glitch effect on hover or keyframes */
-.glitch-text {
-  position: relative;
-  display: inline-block;
-}
-.glitch-text:hover::before,
-.glitch-text:hover::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-.glitch-text:hover::before {
-  left: 2px;
-  text-shadow: -2px 0 #ff007f;
-  clip: rect(24px, 550px, 90px, 0);
-  animation: glitch-anim-1 2s infinite linear alternate-reverse;
-}
-.glitch-text:hover::after {
-  left: -2px;
-  text-shadow: -2px 0 #00f0ff;
-  clip: rect(85px, 550px, 140px, 0);
-  animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
-}
+  .btn-secondary {
+    @apply btn border-line-strong bg-surface text-ink hover:border-ink-3 hover:bg-elevated;
+  }
 
-@keyframes glitch-anim-1 {
-  0% { clip: rect(10px, 9999px, 40px, 0); }
-  25% { clip: rect(60px, 9999px, 80px, 0); }
-  50% { clip: rect(20px, 9999px, 50px, 0); }
-  75% { clip: rect(70px, 9999px, 100px, 0); }
-  100% { clip: rect(30px, 9999px, 60px, 0); }
-}
+  .btn-ghost {
+    @apply btn border-transparent text-ink-2 shadow-none hover:bg-surface hover:text-ink;
+  }
 
-@keyframes glitch-anim-2 {
-  0% { clip: rect(70px, 9999px, 100px, 0); }
-  25% { clip: rect(15px, 9999px, 45px, 0); }
-  50% { clip: rect(50px, 9999px, 75px, 0); }
-  75% { clip: rect(25px, 9999px, 55px, 0); }
-  100% { clip: rect(80px, 9999px, 110px, 0); }
-}
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-sm border border-line text-ink-2 hover:border-line-strong hover:text-ink;
+    transition: border-color 140ms ease-out, color 140ms ease-out, transform 60ms ease-out;
+  }
+  .icon-btn:active {
+    transform: translate(1px, 1px);
+  }
 
-/* Terminal blink cursor */
-.cursor-blink {
-  animation: blink 1s step-end infinite;
-}
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+  .kbd {
+    @apply inline-flex items-center rounded-sm border border-line-strong border-b-2 bg-canvas px-1.5 font-mono text-[11px] leading-5 text-ink-2;
+  }
+
+  .text-link {
+    @apply inline-flex items-center gap-1 font-mono text-[13px] font-medium text-ink-2 underline-offset-4 hover:text-accent hover:underline;
+  }
+
+  .field {
+    @apply w-full rounded-sm border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-3;
+    transition: border-color 140ms ease-out, box-shadow 140ms ease-out;
+  }
+  .field:hover {
+    @apply border-line-strong;
+  }
+  .field:focus {
+    @apply border-accent outline-none;
+    box-shadow: 0 0 0 1px rgb(var(--accent));
+  }
+
+  .meta {
+    @apply font-mono text-xs text-ink-3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Console window chrome: hard border + title bar, used for hero sysinfo and terminal. */
+  .window {
+    @apply rounded-sm border border-line-strong bg-surface;
+    box-shadow: 6px 6px 0 0 rgb(var(--shadow-hard));
+  }
+  .window-bar {
+    @apply flex items-center justify-between gap-3 border-b border-line-strong bg-elevated px-3 py-1.5 font-mono text-xs text-ink-3;
+  }
+
+  /* Faint CRT scanlines. Decorative only, never over body copy. */
+  .scanlines {
+    position: relative;
+  }
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 0) 0px,
+      rgb(0 0 0 / 0) 2px,
+      rgb(0 0 0 / 0.18) 3px
+    );
+  }
+
+  .phosphor {
+    text-shadow: 0 0 6px rgb(var(--accent) / 0.35);
+  }
+
+  /* Modern Hero architectural backdrop, bento cards, and tactile CTAs */
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgb(var(--border-subtle) / 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--border-subtle) / 0.45) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 15%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 15%, transparent 100%);
+  }
+
+  .hero-sheen {
+    background: radial-gradient(ellipse 55% 45% at 50% 0%, rgb(var(--accent) / 0.06), transparent 70%);
+  }
+
+  .hero-btn-primary {
+    @apply inline-flex min-h-11 select-none items-center justify-center gap-2 rounded-[6px] border border-accent bg-accent px-5 font-mono text-[13px] font-medium text-accent-fg hover:brightness-110 active:scale-[0.97];
+    transition: filter 140ms cubic-bezier(0.23, 1, 0.32, 1), transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .hero-btn-secondary {
+    @apply inline-flex min-h-11 select-none items-center justify-center gap-2 rounded-[6px] border border-line-strong bg-surface/80 px-5 font-mono text-[13px] font-medium text-ink hover:border-ink-3 hover:bg-elevated active:scale-[0.97];
+    transition: background-color 140ms cubic-bezier(0.23, 1, 0.32, 1), border-color 140ms cubic-bezier(0.23, 1, 0.32, 1), transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
 }

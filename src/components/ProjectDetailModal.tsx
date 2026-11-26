@@ -1,114 +1,90 @@
-import React from 'react';
-import { X, ExternalLink } from 'lucide-react';
-import { sound } from '../utils/audio';
+import React, { useEffect, useRef } from 'react';
+import { ArrowUpRight, X } from 'lucide-react';
 import type { ProjectItem } from '../data/resumeData';
+import { useModal } from '../hooks/useModal';
 import { GithubIcon } from './GithubIcon';
+import { ProjectImage } from './ProjectImage';
 
 interface ProjectDetailModalProps {
   project: ProjectItem | null;
   onClose: () => void;
 }
 
+const hasLink = (url?: string) => Boolean(url && url !== '#');
+
 export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project, onClose }) => {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useModal(project !== null, onClose);
+
+  useEffect(() => {
+    if (project) closeRef.current?.focus();
+  }, [project]);
+
   if (!project) return null;
 
+  const hasDemo = hasLink(project.demoUrl);
+  const hasRepo = hasLink(project.githubUrl);
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
-      <div className="w-full max-w-2xl bg-[#090e1b] border-2 border-[#00f0ff] rounded-lg shadow-neon-cyan overflow-hidden flex flex-col max-h-[90vh]">
-        
-        {/* Modal Header */}
-        <div className="bg-[#0f172a] border-b border-[#1f2b48] px-5 py-3 flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#00f0ff] animate-ping" />
-            <span className="font-display font-bold text-sm text-white tracking-wider">
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 sm:items-center sm:p-6"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-dialog-title"
+        onClick={(e) => e.stopPropagation()}
+        className="window flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden"
+      >
+        <div className="flex items-start justify-between gap-4 border-b border-line-strong bg-elevated px-5 py-4 sm:px-6">
+          <div>
+            <p className="meta text-accent">{project.categoryLabel}</p>
+            <h2 id="project-dialog-title" className="mt-1 text-lg font-semibold tracking-tight text-ink">
               {project.name}
-            </span>
+            </h2>
           </div>
-          <button
-            onClick={() => {
-              sound.playClick();
-              onClose();
-            }}
-            className="p-1 rounded hover:bg-[#ff007f] hover:text-black text-slate-400 transition-colors"
-          >
-            <X className="w-5 h-5" />
+          <button ref={closeRef} type="button" onClick={onClose} className="icon-btn shrink-0" aria-label="Tutup">
+            <X className="h-4 w-4" strokeWidth={1.75} />
           </button>
         </div>
 
-        {/* Modal Scroll Content */}
-        <div className="p-5 sm:p-6 overflow-y-auto space-y-5 font-mono text-xs text-slate-300">
-          {/* Screenshot Preview */}
-          <div className="relative rounded overflow-hidden border border-[#1f2b48] bg-[#05070e]">
-            <img
-              src={project.img}
-              alt={project.name}
-              className="w-full h-auto max-h-72 object-contain mx-auto"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80";
-              }}
-            />
-            <div className="absolute top-2 right-2 bg-black/70 border border-[#00f0ff] text-[#00f0ff] text-[10px] px-2 py-0.5 rounded">
-              {project.categoryLabel}
-            </div>
+        <div className="space-y-6 overflow-y-auto px-5 py-5 sm:px-6">
+          <div className="overflow-hidden rounded-sm border border-line bg-canvas">
+            <ProjectImage project={project} className="mx-auto aspect-[16/10] max-h-80 w-full object-contain" />
           </div>
 
-          {/* Description */}
-          <div className="space-y-2">
-            <h4 className="text-[#00f0ff] font-bold text-sm">// ARCHIVE OVERVIEW:</h4>
-            <p className="text-slate-300 text-sm leading-relaxed">{project.description}</p>
-          </div>
+          <p className="text-[15px] leading-relaxed text-ink-2">{project.description}</p>
 
-          {/* Tech Stack */}
-          <div className="space-y-2">
-            <h4 className="text-[#00ff66] font-bold">// TECH SPECIFICATIONS:</h4>
-            <div className="flex flex-wrap gap-2">
+          <div>
+            <h3 className="meta">Teknologi</h3>
+            <ul className="mt-2 flex flex-wrap gap-1.5">
               {project.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2.5 py-1 bg-[#10192e] border border-[#1f2b48] text-slate-200 text-xs rounded"
-                >
+                <li key={tech} className="rounded-sm border border-line-strong px-2.5 py-1 font-mono text-xs text-ink-2">
                   {tech}
-                </span>
+                </li>
               ))}
-            </div>
-          </div>
-
-          {/* Links & Actions */}
-          <div className="pt-4 border-t border-[#1a253e] flex flex-wrap gap-3">
-            {project.demoUrl && project.demoUrl !== '#' && (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => sound.playClick()}
-                className="px-5 py-2.5 bg-[#00f0ff] text-black font-bold font-mono rounded hover:bg-white transition-all shadow-neon-cyan flex items-center gap-2"
-              >
-                <ExternalLink className="w-4 h-4" />
-                <span>LAUNCH DEMO</span>
-              </a>
-            )}
-
-            {project.githubUrl && project.githubUrl !== '#' && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => sound.playClick()}
-                className="px-5 py-2.5 bg-[#12192d] border border-[#00f0ff]/40 text-[#00f0ff] hover:bg-[#00f0ff]/10 font-bold font-mono rounded transition-all flex items-center gap-2"
-              >
-                <GithubIcon className="w-4 h-4" />
-                <span>VIEW REPOSITORY</span>
-              </a>
-            )}
-
-            {(!project.demoUrl || project.demoUrl === '#') && (!project.githubUrl || project.githubUrl === '#') && (
-              <div className="text-[#62728b] italic py-2">
-                * Proyek arsip internal / client deployment. Demo publik tidak tersedia.
-              </div>
-            )}
+            </ul>
           </div>
         </div>
 
+        <div className="flex flex-wrap items-center gap-4 border-t border-line-strong px-5 py-4 sm:px-6">
+          {hasDemo && (
+            <a href={project.demoUrl} target="_blank" rel="noreferrer" className="btn-primary">
+              Buka demo
+              <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+            </a>
+          )}
+          {hasRepo && (
+            <a href={project.githubUrl} target="_blank" rel="noreferrer" className="btn-secondary">
+              <GithubIcon className="h-4 w-4" />
+              Lihat repositori
+            </a>
+          )}
+          {!hasDemo && !hasRepo && (
+            <p className="text-sm text-ink-3">Proyek internal / klien — demo publik tidak tersedia.</p>
+          )}
+        </div>
       </div>
     </div>
   );

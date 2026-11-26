@@ -14,7 +14,7 @@ export interface ProjectItem {
 export interface SkillItem {
   name: string;
   icon: string;
-  category: 'Frontend' | 'Backend' | 'Mobile' | 'Tools & IoT';
+  category: 'Frontend' | 'Backend' | 'Mobile' | 'Tools';
   level: number; // 0 - 100
   color: string;
 }
@@ -42,14 +42,8 @@ export const resumeData = {
     phone: "+62 82X-XXXX-XXXX",
     avatar: "./assets/img/profil.png",
     cvFile: "./assets/file/Resume-Novi-Herlambang.pdf",
-    shortBio: "Full Stack Developer Lulusan SMKN 1 PADAHERANG Jurusan Rekayasa Perangkat Lunak (Software Engineering). Berfokus pada arsitektur web modern dengan PHP/Laravel, JavaScript, Android native dengan Kotlin, serta prototipe IoT.",
+    shortBio: "Full Stack Developer Lulusan SMKN 1 PADAHERANG Jurusan Rekayasa Perangkat Lunak (Software Engineering). Berfokus pada arsitektur web modern dengan PHP/Laravel, JavaScript, serta Android native dengan Kotlin.",
     extendedBio: "Memiliki fondasi kuat dalam rekayasa perangkat lunak sejak masa kejuruan di SMKN 1 Padaherang, diperkaya dengan pengalaman industri di PT. CitCall Teknologi Indonesia dan berbagai proyek sistem informasi riil. Terbiasa membedah masalah kompleks, mendesain skema database yang efisien, dan menghadirkan user interface responsif bertenaga tinggi.",
-    stats: [
-      { label: "PROYEK SELESAI", value: "10+", icon: "Cpu" },
-      { label: "TAHUN KODING", value: "6+", icon: "Code" },
-      { label: "TEKNOLOGI INTI", value: "8+", icon: "Layers" },
-      { label: "INTEGRITAS KODE", value: "100%", icon: "Shield" },
-    ]
   },
 
   socials: [
@@ -144,7 +138,7 @@ export const resumeData = {
 
   additionalTech: [
     "MySQL Database", "RESTful APIs", "Git & GitHub", "Tailwind CSS",
-    "IoT / ESP8266 & Arduino", "Linux Server", "Postman", "Responsive Web Design"
+    "Linux Server", "Postman", "Responsive Web Design"
   ],
 
   timeline: [
