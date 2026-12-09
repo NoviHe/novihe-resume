@@ -3,202 +3,95 @@
 @tailwind utilities;
 
 @layer base {
-  /* Deep navy & teal palette (#0B132B, #1C2541, #3A506B, #5BC0BE). Channels only, so Tailwind can apply alpha. */
   :root {
-    --bg-canvas: 11 19 43;         /* #0B132B */
-    --bg-surface: 28 37 65;        /* #1C2541 */
-    --bg-elevated: 39 52 86;       /* #273456 */
-    --border-subtle: 42 57 84;     /* #2A3954 */
-    --border-hover: 58 80 107;     /* #3A506B */
-    --text-primary: 236 244 249;   /* #ECF4F9 */
-    --text-secondary: 179 197 216; /* #B3C5D8 */
-    --text-muted: 134 157 184;     /* #869DB8 */
-    --accent: 91 192 190;          /* #5BC0BE */
-    --accent-fg: 11 19 43;         /* #0B132B */
-    --ok: 91 192 190;              /* #5BC0BE */
-    --shadow-hard: 5 9 22;         /* #050916 */
+    color-scheme: light;
+  }
+
+  html.dark {
     color-scheme: dark;
   }
 
   html {
-    scroll-padding-top: 4.5rem;
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-canvas font-sans text-ink antialiased;
+    @apply bg-white font-sans text-body antialiased dark:bg-zinc-900 dark:text-gray-100;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading text-heading dark:text-white;
+  }
+
+  p {
+    @apply leading-8 tracking-wide;
+  }
+
+  a {
+    @apply text-subheading transition duration-200 ease-out hover:text-heading dark:text-gray-400 dark:hover:text-gray-100;
+  }
+
+  hr {
+    width: 100px;
+    border-color: #7d7d7d4d;
+    @apply my-8;
   }
 
   ::selection {
-    background: rgb(var(--accent));
-    color: rgb(var(--accent-fg));
+    @apply bg-blue-500/30;
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--accent));
+    outline: 2px solid #2563eb;
     outline-offset: 2px;
-  }
-
-  input,
-  textarea {
-    caret-color: rgb(var(--accent));
-  }
-
-  ::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
-  }
-  ::-webkit-scrollbar-track {
-    background: rgb(var(--bg-canvas));
-  }
-  ::-webkit-scrollbar-thumb {
-    background: rgb(var(--border-subtle));
-    border: 3px solid rgb(var(--bg-canvas));
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgb(var(--border-hover));
   }
 
   @media (prefers-reduced-motion: reduce) {
     html {
-      scroll-behavior: auto !important;
+      scroll-behavior: auto;
     }
     *,
     *::before,
     *::after {
-      transition-duration: 0ms !important;
-      animation: none !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
   }
 }
 
 @layer components {
-  .container-page {
-    @apply mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-10;
+  .container-prose {
+    @apply mx-auto w-full max-w-[65ch] px-3;
   }
 
-  .section {
-    @apply border-t border-line py-20 sm:py-24;
+  .content {
+    @apply py-5;
   }
 
-  .section-title {
-    @apply font-mono text-xl font-medium tracking-tight text-ink sm:text-2xl;
+  .prose-flow p {
+    @apply mb-4;
   }
 
-  /* Buttons: square keycaps with a hard offset shadow that collapses on press. */
-  .btn {
-    @apply inline-flex min-h-10 select-none items-center justify-center gap-2 rounded-sm border px-4 font-mono text-[13px] font-medium;
-    box-shadow: 3px 3px 0 0 rgb(var(--shadow-hard));
-    transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out,
-      transform 60ms ease-out, box-shadow 60ms ease-out;
-  }
-  .btn:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 0 rgb(var(--shadow-hard));
-  }
-  .btn:active {
-    transform: translate(3px, 3px);
-    box-shadow: 0 0 0 0 rgb(var(--shadow-hard));
-  }
-  .btn:disabled {
-    @apply pointer-events-none opacity-50;
+  .prose-flow p:last-child {
+    @apply mb-0;
   }
 
-  .btn-primary {
-    @apply btn border-accent bg-accent text-accent-fg hover:brightness-110;
+  /* Centered nav links with an underlined active state, like saugi.me */
+  .nav-link {
+    @apply inline-block border-b border-transparent px-2 py-2 text-base no-underline hover:text-heading dark:text-gray-400 dark:hover:text-gray-100;
   }
 
-  .btn-secondary {
-    @apply btn border-line-strong bg-surface text-ink hover:border-ink-3 hover:bg-elevated;
+  .nav-link-active {
+    @apply border-heading text-heading dark:border-gray-50 dark:text-gray-50;
   }
 
-  .btn-ghost {
-    @apply btn border-transparent text-ink-2 shadow-none hover:bg-surface hover:text-ink;
-  }
-
-  .icon-btn {
-    @apply inline-flex h-10 w-10 items-center justify-center rounded-sm border border-line text-ink-2 hover:border-line-strong hover:text-ink;
-    transition: border-color 140ms ease-out, color 140ms ease-out, transform 60ms ease-out;
-  }
-  .icon-btn:active {
-    transform: translate(1px, 1px);
-  }
-
-  .kbd {
-    @apply inline-flex items-center rounded-sm border border-line-strong border-b-2 bg-canvas px-1.5 font-mono text-[11px] leading-5 text-ink-2;
-  }
-
-  .text-link {
-    @apply inline-flex items-center gap-1 font-mono text-[13px] font-medium text-ink-2 underline-offset-4 hover:text-accent hover:underline;
-  }
-
-  .field {
-    @apply w-full rounded-sm border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-3;
-    transition: border-color 140ms ease-out, box-shadow 140ms ease-out;
-  }
-  .field:hover {
-    @apply border-line-strong;
-  }
-  .field:focus {
-    @apply border-accent outline-none;
-    box-shadow: 0 0 0 1px rgb(var(--accent));
-  }
-
-  .meta {
-    @apply font-mono text-xs text-ink-3;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Console window chrome: hard border + title bar, used for hero sysinfo and terminal. */
-  .window {
-    @apply rounded-sm border border-line-strong bg-surface;
-    box-shadow: 6px 6px 0 0 rgb(var(--shadow-hard));
-  }
-  .window-bar {
-    @apply flex items-center justify-between gap-3 border-b border-line-strong bg-elevated px-3 py-1.5 font-mono text-xs text-ink-3;
-  }
-
-  /* Faint CRT scanlines. Decorative only, never over body copy. */
-  .scanlines {
-    position: relative;
-  }
-  .scanlines::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-      to bottom,
-      rgb(0 0 0 / 0) 0px,
-      rgb(0 0 0 / 0) 2px,
-      rgb(0 0 0 / 0.18) 3px
-    );
-  }
-
-  .phosphor {
-    text-shadow: 0 0 6px rgb(var(--accent) / 0.35);
-  }
-
-  /* Modern Hero architectural backdrop, bento cards, and tactile CTAs */
-  .hero-grid {
-    background-image:
-      linear-gradient(to right, rgb(var(--border-subtle) / 0.45) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(var(--border-subtle) / 0.45) 1px, transparent 1px);
-    background-size: 48px 48px;
-    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 15%, transparent 100%);
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 15%, transparent 100%);
-  }
-
-  .hero-sheen {
-    background: radial-gradient(ellipse 55% 45% at 50% 0%, rgb(var(--accent) / 0.06), transparent 70%);
-  }
-
-  .hero-btn-primary {
-    @apply inline-flex min-h-11 select-none items-center justify-center gap-2 rounded-[6px] border border-accent bg-accent px-5 font-mono text-[13px] font-medium text-accent-fg hover:brightness-110 active:scale-[0.97];
-    transition: filter 140ms cubic-bezier(0.23, 1, 0.32, 1), transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .hero-btn-secondary {
-    @apply inline-flex min-h-11 select-none items-center justify-center gap-2 rounded-[6px] border border-line-strong bg-surface/80 px-5 font-mono text-[13px] font-medium text-ink hover:border-ink-3 hover:bg-elevated active:scale-[0.97];
-    transition: background-color 140ms cubic-bezier(0.23, 1, 0.32, 1), border-color 140ms cubic-bezier(0.23, 1, 0.32, 1), transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
+  .stack-pill {
+    @apply whitespace-nowrap rounded-full bg-gradient-to-r from-blue-500 to-blue-400 px-1.5 py-0.5 text-[0.7rem] leading-4 text-white shadow-sm;
   }
 }

@@ -1,14 +1,19 @@
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="./assets/img/profil.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B132B" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18181b" />
 
     <!-- Primary Meta Tags -->
-    <title>Novi Herlambang — Full Stack Developer</title>
-    <meta name="title" content="Novi Herlambang — Full Stack Developer" />
+    <title>Home - NoviHe</title>
+    <meta name="title" content="Home - NoviHe" />
     <meta name="description" content="Portfolio & Resume of Novi Herlambang - Full Stack Developer specialized in PHP/Laravel, modern JavaScript, and Kotlin." />
     <meta name="keywords" content="Novi Herlambang, Full Stack Developer, Laravel, PHP, JavaScript, React, Kotlin, Portfolio" />
     <meta name="author" content="Novi Herlambang" />
@@ -16,14 +21,28 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://novihe.github.io/CV/" />
-    <meta property="og:title" content="Novi Herlambang — Full Stack Developer" />
+    <meta property="og:title" content="Home - NoviHe" />
     <meta property="og:description" content="Portfolio & Resume of Novi Herlambang - Full Stack Developer specialized in PHP/Laravel, modern JavaScript, and Kotlin." />
     <meta property="og:image" content="./assets/img/profil.png" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Set the color theme before paint to avoid a flash -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored ? stored === 'dark' : prefersDark;
+          if (isDark) document.documentElement.classList.add('dark');
+        } catch (error) {
+          /* localStorage can be unavailable, fall back to light */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
