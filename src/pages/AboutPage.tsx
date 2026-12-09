@@ -10,7 +10,7 @@ export const AboutPage = () => {
   return (
     <section className="content">
       <div className="container-prose">
-        <h1 className="pb-8 pt-16 text-center text-3xl font-bold sm:text-[2rem]">{profile.name}</h1>
+        <h1 className="mb-10 text-center text-3xl font-bold sm:text-[2rem]">{profile.name}</h1>
 
         <div className="prose-flow">
           {paragraphs.map((paragraph) => (
