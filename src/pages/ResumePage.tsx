@@ -4,8 +4,9 @@ import { PdfPreview } from '../components/PdfPreview';
 import { useLanguage } from '../i18n/useLanguage';
 
 export const ResumePage = () => {
-  const { t } = useLanguage();
-  const { cvFile, name } = resumeData.profile;
+  const { language, t } = useLanguage();
+  const { cvFiles, name } = resumeData.profile;
+  const cvFile = cvFiles[language];
 
   const downloadLink = (
     <a
@@ -33,10 +34,7 @@ export const ResumePage = () => {
   return (
     <section className="content">
       <div className="mx-auto w-full max-w-[75ch] px-3">
-        <h1 className="mb-3 text-center text-3xl font-bold sm:text-[2rem]">{t.resume.title}</h1>
-        <p className="mb-6 text-center text-sm leading-6 tracking-normal text-gray-500 dark:text-gray-400">
-          {t.resume.hint}
-        </p>
+        <h1 className="page-title">{t.resume.title}</h1>
 
         <div className="mb-5 flex flex-wrap items-center justify-center gap-3">
           {downloadLink}
@@ -44,6 +42,7 @@ export const ResumePage = () => {
         </div>
 
         <PdfPreview
+          key={cvFile}
           src={cvFile}
           title={name}
           loadingLabel={t.resume.loading}

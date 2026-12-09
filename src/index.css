@@ -71,7 +71,11 @@
   }
 
   .content {
-    @apply py-5;
+    @apply pb-5 pt-8 md:pt-10;
+  }
+
+  .page-title {
+    @apply mb-8 text-center text-3xl font-bold sm:text-[2rem] md:mb-10;
   }
 
   .prose-flow p {

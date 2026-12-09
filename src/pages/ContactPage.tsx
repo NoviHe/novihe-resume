@@ -1,4 +1,4 @@
-import { Download, Mail } from 'lucide-react';
+import { FileText, Mail } from 'lucide-react';
 import { resumeData } from '../data/resumeData';
 import { FacebookIcon, GithubIcon, InstagramIcon, LinkedinIcon } from '../components/Icons';
 import { useLanguage } from '../i18n/useLanguage';
@@ -16,7 +16,7 @@ export const ContactPage = () => {
   return (
     <section className="content">
       <div className="container-prose">
-        <h1 className="mb-10 text-center text-3xl font-bold sm:text-[2rem]">{t.contact.title}</h1>
+        <h1 className="page-title">{t.contact.title}</h1>
 
         <div className="mx-auto max-w-[300px]">
           <div className="mb-5 flex items-center gap-3">
@@ -62,12 +62,10 @@ export const ContactPage = () => {
             </div>
           )}
 
-          <div className="mt-8 flex items-center gap-3">
-            <Download className={`${iconClass} text-gray-500 dark:text-gray-400`} strokeWidth={1.75} aria-hidden="true" />
-            <a href={profile.cvFile} download className="no-underline hover:underline">
-              {t.contact.downloadResume}
-            </a>
-          </div>
+          <a href="#/resume" className="mt-8 flex w-fit items-center gap-3 no-underline hover:underline">
+            <FileText className={`${iconClass} text-gray-500 dark:text-gray-400`} strokeWidth={1.75} aria-hidden="true" />
+            {t.contact.viewResume}
+          </a>
 
           <p className="mt-8 text-sm leading-6 text-gray-500 dark:text-gray-400">{t.contact.location}</p>
         </div>

@@ -26,6 +26,7 @@ export interface Translation {
     bio: string[];
     closing: string;
     contactLink: string;
+    projectsLink: string;
     resumeLink: string;
   };
   journey: {
@@ -38,12 +39,11 @@ export interface Translation {
   };
   contact: {
     title: string;
-    downloadResume: string;
+    viewResume: string;
     location: string;
   };
   resume: {
     title: string;
-    hint: string;
     download: string;
     openNewTab: string;
     loading: string;
@@ -88,15 +88,15 @@ const en: Translation = {
   about: {
     bio: [
       "Hi! I'm Novi, a full-stack developer who builds web applications with Laravel and native Android apps with Kotlin. I enjoy turning real-world problems into systems that are clean, fast, and easy to use.",
-      'My interest in software began with software engineering studies, where I built a strong foundation in programming and databases. Since then I have kept sharpening my skills in web architecture, database design, and application development, including industry experience at PT. CitCall Teknologi Indonesia.',
-      'I believe user experience, architecture, and code quality belong together. I am used to breaking down complex problems, designing efficient database schemas, and delivering responsive interfaces that feel light.',
+      'My software engineering studies laid the foundation for how I work today. I break down complex problems, design efficient databases, and build responsive interfaces. {projects} to see how I put that into practice.',
       'The tools I use every day include HTML, CSS, JavaScript, Bootstrap, Tailwind CSS, PHP, Laravel, Kotlin, MySQL, and Git. For Android development, I work with Kotlin, Android SDK, REST APIs, and ViewModel.',
-      'I can work with AI agents and use AI practically: writing clear prompts for tools like ChatGPT, Claude, and Gemini; using generative tools such as Suno and Google Flow for content, music, and images; and using AI-assisted analysis to spot patterns and support decisions — while understanding AI’s limits and using it responsibly.',
-      'I am currently open to freelance projects, from Laravel-based web applications and Android apps to information systems and databases. You can see my project list on the projects page.',
+      'I can work with AI agents and use AI practically: writing clear prompts for tools like ChatGPT, Claude, and Gemini; using generative tools such as Suno and Google Flow for content, music, and images; and using AI-assisted analysis to spot patterns and support decisions, while understanding AI’s limits and using it responsibly.',
+      'I am currently open to freelance projects, from Laravel-based web applications and Android apps to information systems and databases.',
     ],
     closing:
       "If you'd like to collaborate or have a project in mind, feel free to {contact}. You can also view {resume}.",
     contactLink: 'contact me',
+    projectsLink: 'Explore my projects',
     resumeLink: 'my resume',
   },
   journey: {
@@ -185,12 +185,11 @@ const en: Translation = {
   },
   contact: {
     title: 'Reach Me!',
-    downloadResume: 'Download Resume (PDF)',
+    viewResume: 'View Resume',
     location: 'Pangandaran, West Java, Indonesia',
   },
   resume: {
     title: 'Resume',
-    hint: 'Preview the PDF below, then download it when you are ready.',
     download: 'Download PDF',
     openNewTab: 'Open in new tab',
     loading: 'Rendering PDF preview…',
@@ -238,6 +237,7 @@ const id: Translation = {
     closing:
       'Jika Anda ingin berkolaborasi atau punya proyek yang ingin dikerjakan, silakan {contact}. Anda juga dapat melihat {resume}.',
     contactLink: 'hubungi saya',
+    projectsLink: 'Jelajahi proyek saya',
     resumeLink: 'resume saya',
   },
   journey: {
@@ -250,12 +250,11 @@ const id: Translation = {
   },
   contact: {
     title: 'Hubungi Saya',
-    downloadResume: 'Unduh Resume (PDF)',
+    viewResume: 'Lihat Resume',
     location: 'Pangandaran, Jawa Barat, Indonesia',
   },
   resume: {
     title: 'Resume',
-    hint: 'Lihat pratinjau PDF di bawah, lalu unduh jika sudah cocok.',
     download: 'Unduh PDF',
     openNewTab: 'Buka di tab baru',
     loading: 'Memuat pratinjau PDF…',

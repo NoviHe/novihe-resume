@@ -29,7 +29,7 @@ export const JourneyPage = () => {
   return (
     <section className="content">
       <div className="container-prose">
-        <h1 className="mb-10 text-center text-3xl font-bold sm:text-[2rem]">{t.journey.title}</h1>
+        <h1 className="page-title">{t.journey.title}</h1>
 
         <ul className="list-none pl-0">
           {items.map((item) => {

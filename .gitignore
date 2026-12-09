@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Project-local agent skills
+/.agents/skills/
+/skills-lock.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

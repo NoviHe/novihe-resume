@@ -65,8 +65,9 @@ export const PdfPreview = ({
 
         if (!cancelled) setStatus('ready');
       } catch (error) {
+        if (cancelled) return;
         console.error('Failed to render PDF preview', error);
-        if (!cancelled) setStatus('error');
+        setStatus('error');
       }
     };
 

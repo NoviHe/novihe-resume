@@ -5,46 +5,38 @@ export const AboutPage = () => {
   const { profile } = resumeData;
   const { t } = useLanguage();
   const paragraphs = t.about.bio.length > 0 ? t.about.bio : profile.bio;
-  const closing = t.about.closing.split(/(\{contact\}|\{resume\})/g);
+  const links = new Map([
+    ['{contact}', { href: '#/contact', label: t.about.contactLink }],
+    ['{projects}', { href: '#/projects', label: t.about.projectsLink }],
+    ['{resume}', { href: '#/resume', label: t.about.resumeLink }],
+  ]);
+
+  const renderText = (text: string) =>
+    text.split(/(\{contact\}|\{projects\}|\{resume\})/g).map((part, index) => {
+      const link = links.get(part);
+      if (!link) return part;
+
+      return (
+        <a key={`${part}-${index}`} href={link.href} className="underline underline-offset-4">
+          {link.label}
+        </a>
+      );
+    });
 
   return (
     <section className="content">
       <div className="container-prose">
-        <h1 className="mb-10 text-center text-3xl font-bold sm:text-[2rem]">{profile.name}</h1>
+        <h1 className="page-title">{profile.name}</h1>
 
         <div className="prose-flow">
           {paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph}>{renderText(paragraph)}</p>
           ))}
         </div>
 
         <hr />
 
-        <p>
-          {closing.map((part, index) => {
-            if (part === '{contact}') {
-              return (
-                <a key={`contact-${index}`} href="#/contact" className="underline underline-offset-4">
-                  {t.about.contactLink}
-                </a>
-              );
-            }
-
-            if (part === '{resume}') {
-              return (
-                <a
-                  key={`resume-${index}`}
-                  href="#/resume"
-                  className="underline underline-offset-4"
-                >
-                  {t.about.resumeLink}
-                </a>
-              );
-            }
-
-            return part;
-          })}
-        </p>
+        <p>{renderText(t.about.closing)}</p>
       </div>
     </section>
   );

@@ -41,16 +41,18 @@ export const resumeData = {
     email: "noovv9@gmail.com",
     phone: "+62 82X-XXXX-XXXX",
     avatar: "./assets/img/profil.png",
-    cvFile: "./assets/file/Resume-Novi-Herlambang.pdf",
+    cvFiles: {
+      en: "./assets/file/Resume-Novi-Herlambang-EN.pdf",
+      id: "./assets/file/Resume-Novi-Herlambang.pdf",
+    },
     shortBio: "Full Stack Developer dengan fokus pada arsitektur web modern menggunakan PHP/Laravel, JavaScript, serta aplikasi Android native dengan Kotlin. Terbiasa bekerja dengan AI agent dan alur kerja pengembangan berbantuan AI.",
     extendedBio: "Memiliki fondasi kuat dalam rekayasa perangkat lunak, diperkaya dengan pengalaman industri di PT. CitCall Teknologi Indonesia dan berbagai proyek sistem informasi riil. Terbiasa membedah masalah kompleks, mendesain skema database yang efisien, dan menghadirkan user interface responsif bertenaga tinggi.",
     bio: [
       "Halo! Saya Novi, seorang full-stack developer yang membangun aplikasi web dengan Laravel dan aplikasi Android native dengan Kotlin. Saya menikmati proses mengubah masalah nyata menjadi sistem yang rapi, cepat, dan mudah dipakai.",
-      "Ketertarikan saya pada software berawal dari studi rekayasa perangkat lunak, tempat saya membangun fondasi pemrograman dan basis data. Sejak itu saya terus mengasah kemampuan di bidang arsitektur web, desain database, dan pengembangan aplikasi, termasuk pengalaman industri di PT. CitCall Teknologi Indonesia.",
-      "Saya percaya pengalaman pengguna, arsitektur, dan kualitas kode adalah satu paket. Saya terbiasa membedah masalah kompleks, mendesain skema database yang efisien, dan menghadirkan antarmuka responsif yang terasa ringan.",
+      "Studi rekayasa perangkat lunak membentuk cara saya bekerja. Saya mengurai masalah kompleks, merancang basis data yang efisien, dan membangun antarmuka responsif. {projects} untuk melihat penerapannya.",
       "Tools yang saya gunakan sehari-hari mencakup HTML, CSS, JavaScript, Bootstrap, Tailwind CSS, PHP, Laravel, Kotlin, MySQL, dan Git. Untuk pengembangan Android, saya bekerja dengan Kotlin, Android SDK, REST API, dan ViewModel.",
-      "Saya bisa bekerja dengan AI agent dan memanfaatkan AI secara praktis: menulis prompt yang jelas untuk tools seperti ChatGPT, Claude, dan Gemini; memakai tools generatif seperti Suno dan Google Flow untuk konten, musik, dan gambar; serta memakai analisis berbantuan AI untuk melihat pola dan mendukung keputusan — dengan pemahaman batasan AI dan penggunaannya secara bertanggung jawab.",
-      "Saat ini saya terbuka untuk proyek freelance, mulai dari aplikasi web berbasis Laravel, aplikasi Android, hingga sistem informasi dan database. Anda dapat melihat daftar proyek saya di halaman proyek.",
+      "Saya bisa bekerja dengan AI agent dan memanfaatkan AI secara praktis: menulis prompt yang jelas untuk tools seperti ChatGPT, Claude, dan Gemini; memakai tools generatif seperti Suno dan Google Flow untuk konten, musik, dan gambar; serta memakai analisis berbantuan AI untuk melihat pola dan mendukung keputusan, dengan pemahaman batasan AI dan penggunaannya secara bertanggung jawab.",
+      "Saat ini saya terbuka untuk proyek freelance, mulai dari aplikasi web berbasis Laravel, aplikasi Android, hingga sistem informasi dan database.",
     ],
   },
 
