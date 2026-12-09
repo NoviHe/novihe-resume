@@ -49,7 +49,7 @@ export const resumeData = {
       "Ketertarikan saya pada software berawal dari studi rekayasa perangkat lunak, tempat saya membangun fondasi pemrograman dan basis data. Sejak itu saya terus mengasah kemampuan di bidang arsitektur web, desain database, dan pengembangan aplikasi, termasuk pengalaman industri di PT. CitCall Teknologi Indonesia.",
       "Saya percaya pengalaman pengguna, arsitektur, dan kualitas kode adalah satu paket. Saya terbiasa membedah masalah kompleks, mendesain skema database yang efisien, dan menghadirkan antarmuka responsif yang terasa ringan.",
       "Tools yang saya gunakan sehari-hari mencakup HTML, CSS, JavaScript, Bootstrap, Tailwind CSS, PHP, Laravel, Kotlin, MySQL, dan Git. Untuk pengembangan Android, saya bekerja dengan Kotlin, Android SDK, REST API, dan ViewModel.",
-      "Saya bisa bekerja dengan AI agent dan familiar dengan alur kerja pengembangan berbantuan AI.",
+      "Saya bisa bekerja dengan AI agent dan memanfaatkan AI secara praktis: menulis prompt yang jelas untuk tools seperti ChatGPT, Claude, dan Gemini; memakai tools generatif seperti Copilot dan Midjourney untuk konten dan gambar; mengotomatiskan tugas berulang dengan Zapier; serta memakai analisis berbantuan AI untuk melihat pola dan mendukung keputusan — dengan pemahaman batasan AI dan penggunaannya secara bertanggung jawab.",
       "Saat ini saya terbuka untuk proyek freelance, mulai dari aplikasi web berbasis Laravel, aplikasi Android, hingga sistem informasi dan database. Anda dapat melihat daftar proyek saya di halaman proyek.",
     ],
   },

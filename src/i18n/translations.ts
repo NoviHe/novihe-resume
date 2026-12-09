@@ -91,7 +91,7 @@ const en: Translation = {
       'My interest in software began with software engineering studies, where I built a strong foundation in programming and databases. Since then I have kept sharpening my skills in web architecture, database design, and application development, including industry experience at PT. CitCall Teknologi Indonesia.',
       'I believe user experience, architecture, and code quality belong together. I am used to breaking down complex problems, designing efficient database schemas, and delivering responsive interfaces that feel light.',
       'The tools I use every day include HTML, CSS, JavaScript, Bootstrap, Tailwind CSS, PHP, Laravel, Kotlin, MySQL, and Git. For Android development, I work with Kotlin, Android SDK, REST APIs, and ViewModel.',
-      'I can work with AI agents and am familiar with AI-assisted development workflows.',
+      'I can work with AI agents and use AI practically: writing clear prompts for tools like ChatGPT, Claude, and Gemini; using generative tools such as Copilot and Midjourney for content and images; automating repetitive tasks with Zapier; and using AI-assisted analysis to spot patterns and support decisions — while understanding AI’s limits and using it responsibly.',
       'I am currently open to freelance projects, from Laravel-based web applications and Android apps to information systems and databases. You can see my project list on the projects page.',
     ],
     closing:
