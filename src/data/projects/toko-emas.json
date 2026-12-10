@@ -1,0 +1,13 @@
+{
+  "name": "Toko Emas",
+  "nameEn": "Toko Emas (gold Shops)",
+  "description": "This is a POS and administration application for gold shops.",
+  "descriptionEn": "This is a POS and administration application for gold shops.",
+  "img": "/assets/img/portfolio/toko-emas-showcase.webp",
+  "techStack": [
+    "PHP",
+    "Laravel",
+    "Livewire"
+  ],
+  "order": 13
+}

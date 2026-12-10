@@ -3,7 +3,7 @@
   "nameEn": "Foras Record",
   "description": "Ini portal member Foras Record untuk mengelola katalog lagu, laporan penjualan, dan royalti musik",
   "descriptionEn": "This is the Foras Record member portal for managing song catalogs, sales reports, and music royalties.",
-  "img": "/assets/img/portfolio/01-dashboard-admin.png",
+  "img": "/assets/img/portfolio/foras-record-showcase.png",
   "techStack": [
     "PHP",
     "Laravel"
