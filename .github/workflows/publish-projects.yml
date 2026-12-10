@@ -38,7 +38,6 @@ jobs:
         id: prepare
         env:
           GH_TOKEN: ${{ github.token }}
-          CMS_PAYLOAD: ${{ inputs.payload }}
         run: |
           if [[ "$GITHUB_REF" != refs/heads/main ]]; then
             echo '::error::Run this workflow using the main ref.'
@@ -46,11 +45,12 @@ jobs:
           fi
 
           if ! jq -e --arg repo "$GITHUB_REPOSITORY" '
-            select(.source == "pages-cms" and .action.name == "publish-projects")
+            .inputs.payload | (try fromjson catch empty)
+            | select(.source == "pages-cms" and .action.name == "publish-projects")
             | .repository
             | select(((.owner + "/" + .repo) | ascii_downcase) == ($repo | ascii_downcase))
             | select(.ref == "content" and .workflowRef == "main")
-          ' <<< "$CMS_PAYLOAD" > /dev/null; then
+          ' "$GITHUB_EVENT_PATH" > /dev/null; then
             echo '::error::Open Pages CMS on the content branch and click Publish there.'
             exit 1
           fi
