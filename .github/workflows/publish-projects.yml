@@ -1,0 +1,155 @@
+name: Publish Projects
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS action context
+        required: true
+        type: string
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: publish-projects
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      statuses: read
+    outputs:
+      sha: ${{ steps.push.outputs.sha }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check preview and prepare project changes
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CMS_PAYLOAD: ${{ inputs.payload }}
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            echo '::error::Run this workflow using the main ref.'
+            exit 1
+          fi
+
+          if ! draft_sha=$(jq -er --arg repo "$GITHUB_REPOSITORY" '
+            select(.source == "pages-cms" and .action.name == "publish-projects")
+            | .repository
+            | select(((.owner + "/" + .repo) | ascii_downcase) == ($repo | ascii_downcase))
+            | select(.ref == "content" and .workflowRef == "main")
+            | .sha | select(type == "string" and test("^[0-9a-f]{40}$"))
+          ' <<< "$CMS_PAYLOAD"); then
+            echo '::error::Open Pages CMS on the content branch and click Publish there.'
+            exit 1
+          fi
+
+          git fetch --no-tags origin main content
+          if [[ "$draft_sha" != "$(git rev-parse origin/content)" ]]; then
+            echo '::error::The content branch changed. Check the latest preview, then click Publish again.'
+            exit 1
+          fi
+
+          git switch --detach origin/main
+          base_sha=$(git merge-base HEAD "$draft_sha")
+          if git diff --quiet "$base_sha" "$draft_sha"; then
+            echo 'Tidak ada perubahan proyek yang perlu diterbitkan.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          while IFS= read -r -d '' path; do
+            if [[ "$path" =~ ^src/data/projects/[^/]+\.json$ ]]; then continue; fi
+            if [[ "$path" == public/assets/img/portfolio/* && "${path,,}" =~ \.(png|jpe?g|webp)$ ]]; then continue; fi
+            printf 'Publish only supports project data and screenshots. Unexpected path: %q\n' "$path" >&2
+            exit 1
+          done < <(git diff --name-only --no-renames -z "$base_sha" "$draft_sha")
+
+          preview_state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$draft_sha/status" \
+            --jq '[.statuses[] | select(.context == "Vercel")][0].state // "missing"')
+          if [[ "$preview_state" != success ]]; then
+            echo '::error::Vercel Preview is not ready for this commit. Check the preview and try again.'
+            exit 1
+          fi
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge --no-ff --no-commit "$draft_sha"
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node.js
+        if: steps.prepare.outputs.changed == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Verify production build
+        if: steps.prepare.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Publish to main
+        id: push
+        if: steps.prepare.outputs.changed == 'true'
+        run: |
+          git commit -m 'Publish portfolio projects from Pages CMS'
+          git push origin HEAD:refs/heads/main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo 'Perubahan proyek sudah masuk ke main.' >> "$GITHUB_STEP_SUMMARY"
+
+  vercel:
+    name: Check Vercel production deployment
+    needs: publish
+    if: needs.publish.outputs.sha != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      statuses: read
+    steps:
+      - name: Wait for Vercel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHED_SHA: ${{ needs.publish.outputs.sha }}
+        run: |
+          for attempt in {1..36}; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$PUBLISHED_SHA/status" \
+              --jq '[.statuses[] | select(.context == "Vercel")][0].state // "missing"')
+            case "$state" in
+              success)
+                echo 'Deployment Vercel berhasil. [Lihat portofolio](https://novihe.my.id/#/projects).' >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+                ;;
+              error|failure)
+                echo '::error::Vercel reported a failed production deployment.'
+                exit 1
+                ;;
+            esac
+            sleep 5
+          done
+          echo '::error::Vercel did not report a successful production deployment in time.'
+          exit 1
+
+  github-pages:
+    name: Deploy to GitHub Pages
+    needs: publish
+    if: needs.publish.outputs.sha != ''
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      commit_sha: ${{ needs.publish.outputs.sha }}

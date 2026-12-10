@@ -82,7 +82,8 @@ public/
 
 1. Masuk dengan GitHub ke [Pages CMS](https://app.pagescms.org/). Saat memasang GitHub App, pilih **Only select repositories** dan beri akses ke `NoviHe/novihe-resume`.
 2. Buka repo `novihe-resume`, pilih branch `content`, lalu buka menu **Proyek**. Isi nama dan deskripsi EN/ID, pilih screenshot, dan tambahkan tautan demo, GitHub, atau daftar teknologi sesuai kebutuhan. Angka urutan yang lebih kecil tampil lebih dulu.
-3. Klik **Save**. Perubahan disimpan sebagai commit di branch `content`. Buat pull request ke `main`, cek kartu proyek di Vercel Preview, lalu merge untuk menerbitkannya.
+3. Klik **Save** untuk menyimpan perubahan di branch `content`. Cek hasilnya di Vercel Preview.
+4. Dari daftar **Proyek**, klik **Publish ke situs** dan konfirmasi. Tombol ini menerbitkan perubahan proyek yang sudah tersimpan di `content` ke `main` setelah preview berhasil. Status publikasi tampil di panel Pages CMS.
 
 Formulir diatur oleh `.pages.yml`. Setiap proyek tersimpan di satu file JSON di `src/data/projects/`, dengan screenshot di `public/assets/img/portfolio/`.
 

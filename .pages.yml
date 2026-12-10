@@ -21,6 +21,16 @@ content:
       rename: false
     create:
       label: Tambah proyek
+    actions:
+      - name: publish-projects
+        label: Publish ke situs
+        workflow: publish-projects.yml
+        ref: main
+        scope: collection
+        confirm:
+          title: Terbitkan proyek ke novihe.my.id?
+          message: Pastikan Vercel Preview untuk branch content sudah sesuai. Semua perubahan proyek yang tersimpan di branch itu akan diterbitkan.
+          button: Publish
     view:
       primary: name
       fields: [name, order, img]
