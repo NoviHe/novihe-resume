@@ -1,10 +1,13 @@
 {
+  "category": "laravel",
+  "categoryLabel": "Laravel / Web App",
+  "featured": true,
   "name": "Laravel Pengaduan App",
   "nameEn": "Laravel Complaint App",
   "description": "Aplikasi pengaduan masyarakat 'Ciganjeng Damai' berbasis Laravel dengan otentikasi multi-role (Masyarakat, Petugas, Admin), tracking status laporan real-time, dan ekspor rekapitulasi data.",
   "descriptionEn": "A community complaint platform for Ciganjeng Damai built with Laravel, featuring multi-role authentication (Citizens, Officers, Admins), real-time report tracking, and recap exports.",
   "img": "/assets/img/portfolio/pengaduan.PNG",
-  "demoUrl": "http://pengaduan.novimovie.xyz/",
+  "demoUrl": "",
   "githubUrl": "https://github.com/NoviHe/CiganjengDamai-pengaduan-app",
   "techStack": [
     "Laravel",
@@ -13,8 +16,5 @@
     "Bootstrap",
     "Blade"
   ],
-  "order": 10,
-  "category": "laravel",
-  "categoryLabel": "Laravel / Web App",
-  "featured": true
+  "order": 10
 }
