@@ -45,22 +45,19 @@ jobs:
             exit 1
           fi
 
-          if ! draft_sha=$(jq -er --arg repo "$GITHUB_REPOSITORY" '
+          if ! jq -e --arg repo "$GITHUB_REPOSITORY" '
             select(.source == "pages-cms" and .action.name == "publish-projects")
             | .repository
             | select(((.owner + "/" + .repo) | ascii_downcase) == ($repo | ascii_downcase))
             | select(.ref == "content" and .workflowRef == "main")
-            | .sha | select(type == "string" and test("^[0-9a-f]{40}$"))
-          ' <<< "$CMS_PAYLOAD"); then
+          ' <<< "$CMS_PAYLOAD" > /dev/null; then
             echo '::error::Open Pages CMS on the content branch and click Publish there.'
             exit 1
           fi
 
           git fetch --no-tags origin main content
-          if [[ "$draft_sha" != "$(git rev-parse origin/content)" ]]; then
-            echo '::error::The content branch changed. Check the latest preview, then click Publish again.'
-            exit 1
-          fi
+          # Pages CMS sends the workflow ref's SHA when ref is explicitly set.
+          draft_sha=$(git rev-parse origin/content)
 
           git switch --detach origin/main
           base_sha=$(git merge-base HEAD "$draft_sha")
@@ -86,25 +83,33 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git merge --no-ff --no-commit "$draft_sha"
-          echo 'changed=true' >> "$GITHUB_OUTPUT"
+          echo "draft_sha=$draft_sha" >> "$GITHUB_OUTPUT"
 
       - name: Setup Node.js
-        if: steps.prepare.outputs.changed == 'true'
+        if: steps.prepare.outputs.draft_sha != ''
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
 
       - name: Verify production build
-        if: steps.prepare.outputs.changed == 'true'
+        if: steps.prepare.outputs.draft_sha != ''
         run: |
           npm ci
           npm run build
 
       - name: Publish to main
         id: push
-        if: steps.prepare.outputs.changed == 'true'
+        if: steps.prepare.outputs.draft_sha != ''
+        env:
+          DRAFT_SHA: ${{ steps.prepare.outputs.draft_sha }}
         run: |
+          latest_draft=$(git ls-remote --exit-code origin refs/heads/content | cut -f1)
+          if [[ "$latest_draft" != "$DRAFT_SHA" ]]; then
+            echo '::error::Content changed during the build. Check the latest preview, then click Publish again.'
+            exit 1
+          fi
+
           git commit -m 'Publish portfolio projects from Pages CMS'
           git push origin HEAD:refs/heads/main
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
