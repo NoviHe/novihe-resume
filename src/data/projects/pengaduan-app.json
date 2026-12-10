@@ -11,10 +11,7 @@
   "githubUrl": "https://github.com/NoviHe/CiganjengDamai-pengaduan-app",
   "techStack": [
     "Laravel",
-    "PHP",
-    "MySQL",
-    "Bootstrap",
-    "Blade"
+    "PHP"
   ],
   "order": 10
 }
