@@ -1,0 +1,17 @@
+{
+  "name": "Laravel Sistem Pendukung Keputusan (SPK)",
+  "nameEn": "Laravel Decision Support System (DSS)",
+  "description": "Aplikasi Decision Support System (SPK) dengan kalkulasi metode pembobotan multi-kriteria untuk merekomendasikan keputusan objektif terbaik.",
+  "descriptionEn": "A Decision Support System (DSS) app that uses multi-criteria weighting to recommend the best objective decisions.",
+  "img": "/assets/img/portfolio/spk.PNG",
+  "techStack": [
+    "Laravel",
+    "PHP",
+    "AHP / SAW Algorithm",
+    "Bootstrap"
+  ],
+  "order": 70,
+  "category": "laravel",
+  "categoryLabel": "Laravel / Decision Support",
+  "featured": false
+}

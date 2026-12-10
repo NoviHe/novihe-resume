@@ -1,4 +1,4 @@
-import { resumeData } from '../data/resumeData';
+import { projects } from '../data/projects';
 import { ProjectCard } from '../components/ProjectCard';
 import { useLanguage } from '../i18n/useLanguage';
 
@@ -11,7 +11,7 @@ export const ProjectsPage = () => {
         <h1 className="page-title">{t.projects.title}</h1>
 
         <div className="grid grid-cols-1 gap-5 pb-5 sm:grid-cols-2 md:grid-cols-3">
-          {resumeData.projects.map((project) => (
+          {projects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>

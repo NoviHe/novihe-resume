@@ -1,0 +1,77 @@
+settings:
+  content:
+    merge: true
+
+media:
+  input: public/assets/img/portfolio
+  output: /assets/img/portfolio
+  extensions: [png, jpg, jpeg, webp]
+  rename: safe
+  maxsize: 5MB
+
+content:
+  - name: projects
+    label: Proyek
+    type: collection
+    path: src/data/projects
+    format: json
+    filename:
+      template: '{primary}.json'
+      field: create
+    subfolders: false
+    operations:
+      rename: false
+    create:
+      label: Tambah proyek
+    view:
+      primary: name
+      fields: [name, order, img]
+      sort: [order, name]
+      search: [name, nameEn, techStack]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Nama proyek (ID)
+        type: string
+        required: true
+      - name: nameEn
+        label: Nama proyek (EN)
+        type: string
+        required: true
+      - name: description
+        label: Deskripsi (ID)
+        type: text
+        required: true
+      - name: descriptionEn
+        label: Deskripsi (EN)
+        type: text
+        required: true
+      - name: img
+        label: Screenshot
+        type: image
+        required: true
+      - name: demoUrl
+        label: Link demo
+        type: string
+        pattern:
+          regex: '^(?:https?://\S+)?$'
+          message: Gunakan URL yang diawali https:// atau http://.
+      - name: githubUrl
+        label: Link GitHub
+        type: string
+        pattern:
+          regex: '^(?:https?://\S+)?$'
+          message: Gunakan URL yang diawali https:// atau http://.
+      - name: techStack
+        label: Teknologi
+        type: string
+        list: true
+      - name: order
+        label: Urutan tampil
+        description: Angka lebih kecil tampil lebih dulu.
+        type: number
+        default: 1000
+        options:
+          min: 0

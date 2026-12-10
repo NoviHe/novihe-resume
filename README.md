@@ -15,7 +15,7 @@ Data diadaptasi penuh dari resume resmi: [novihe.github.io/CV](https://novihe.gi
 - **Halaman terpisah**:
   - `/` — Tentang & bio singkat.
   - `/journey` — perjalanan karier, pendidikan, dan proyek IoT.
-  - `/projects` — 10 arsip proyek dengan screenshot, deskripsi, dan stack teknologi.
+  - `/projects` — daftar proyek dengan screenshot, deskripsi, dan stack teknologi.
   - `/contact` - tautan email, GitHub, LinkedIn, Instagram, Facebook, serta unduhan CV.
   - `/resume` - pratinjau PDF langsung di browser sebelum diunduh.
 - **Routing hash ringan** — tetap bekerja di GitHub Pages, Vercel, dan Netlify tanpa konfigurasi rewrite.
@@ -68,13 +68,23 @@ src/
 ├── components/      # Navbar, Footer, ProjectCard, Icons
 ├── pages/           # About, Journey, Projects, Contact
 ├── hooks/           # useRoute (hash router), useTheme
-├── data/            # resumeData.ts (profil, proyek, timeline)
+├── data/            # resumeData.ts (profil dan timeline), projects/ (data proyek EN/ID)
 ├── App.tsx
 └── index.css
 public/
 ├── assets/img/      # foto profil & screenshot proyek
 └── assets/file/     # CV PDF
 ```
+
+---
+
+## Kelola Proyek di Pages CMS
+
+1. Masuk dengan GitHub ke [Pages CMS](https://app.pagescms.org/). Saat memasang GitHub App, pilih **Only select repositories** dan beri akses ke `NoviHe/novihe-resume`.
+2. Buka repo `novihe-resume`, pilih branch `content`, lalu buka menu **Proyek**. Isi nama dan deskripsi EN/ID, pilih screenshot, dan tambahkan tautan demo, GitHub, atau daftar teknologi sesuai kebutuhan. Angka urutan yang lebih kecil tampil lebih dulu.
+3. Klik **Save**. Perubahan disimpan sebagai commit di branch `content`. Buat pull request ke `main`, cek kartu proyek di Vercel Preview, lalu merge untuk menerbitkannya.
+
+Formulir diatur oleh `.pages.yml`. Setiap proyek tersimpan di satu file JSON di `src/data/projects/`, dengan screenshot di `public/assets/img/portfolio/`.
 
 ---
 

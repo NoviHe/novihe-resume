@@ -1,0 +1,18 @@
+{
+  "name": "PHP Lelang Ikan (Dataminer Algoritma Apriori)",
+  "nameEn": "PHP Fish Auction (Apriori Data Mining)",
+  "description": "Sistem lelang perikanan terintegrasi dengan algoritma Data Mining Apriori untuk menganalisis pola asosiasi transaksi lelang hasil tangkapan nelayan.",
+  "descriptionEn": "A fisheries auction system integrated with the Apriori data-mining algorithm to analyze transaction association patterns in fishermen's auction data.",
+  "img": "/assets/img/portfolio/lelang_11zon.png",
+  "demoUrl": "http://lelang-ikan.novimovie.xyz/",
+  "techStack": [
+    "PHP Native",
+    "Apriori Algorithm",
+    "MySQL",
+    "ChartJS"
+  ],
+  "order": 40,
+  "category": "php",
+  "categoryLabel": "PHP / Data Mining",
+  "featured": true
+}

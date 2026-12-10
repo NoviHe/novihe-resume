@@ -1,0 +1,17 @@
+{
+  "name": "Develop Project TBL-Cargo",
+  "nameEn": "Develop Project TBL-Cargo",
+  "description": "Sistem pelacakan manifest kargo dan ekspedisi logistik untuk pemantauan status pengiriman barang antar wilayah secara terpusat.",
+  "descriptionEn": "A cargo manifest and logistics tracking system for centralized monitoring of shipment status across regions.",
+  "img": "/assets/img/portfolio/tbl.png",
+  "techStack": [
+    "Laravel",
+    "PHP",
+    "MySQL",
+    "Admin Dashboard"
+  ],
+  "order": 100,
+  "category": "laravel",
+  "categoryLabel": "Logistics / Web",
+  "featured": false
+}

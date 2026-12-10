@@ -1,0 +1,17 @@
+{
+  "name": "IoT Smart Home Project",
+  "nameEn": "IoT Smart Home Project",
+  "description": "Prototipe sistem otomasi rumah pintar (Smart Home) dengan kontrol perangkat elektronik nirkabel, sensor gerak & suhu via mikrokontroler dan antarmuka web.",
+  "descriptionEn": "A smart home automation prototype with wireless control of electronic devices, motion and temperature sensors via a microcontroller, and a web interface.",
+  "img": "/assets/img/portfolio/smarthome.jpg",
+  "techStack": [
+    "Arduino / ESP8266",
+    "C++",
+    "Sensors",
+    "WebSockets"
+  ],
+  "order": 60,
+  "category": "iot",
+  "categoryLabel": "IoT / Hardware",
+  "featured": true
+}

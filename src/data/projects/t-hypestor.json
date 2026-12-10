@@ -1,0 +1,17 @@
+{
+  "name": "Develop Project T-Hypestor",
+  "nameEn": "Develop Project T-Hypestor",
+  "description": "Pengembangan web platform katalog produk apparel & streetwear eksklusif dengan manajemen inventaris dinamis dan keranjang pesanan.",
+  "descriptionEn": "A web platform for an exclusive apparel and streetwear product catalog with dynamic inventory management and an order cart.",
+  "img": "/assets/img/portfolio/t-store.jpg",
+  "techStack": [
+    "PHP",
+    "JavaScript",
+    "CSS3",
+    "MySQL"
+  ],
+  "order": 80,
+  "category": "laravel",
+  "categoryLabel": "E-Commerce / Web",
+  "featured": false
+}
