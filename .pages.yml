@@ -15,9 +15,7 @@ content:
     type: collection
     path: src/data/projects
     format: json
-    filename:
-      template: '{primary}.json'
-      field: create
+    filename: '{primary}.json'
     subfolders: false
     operations:
       rename: false
