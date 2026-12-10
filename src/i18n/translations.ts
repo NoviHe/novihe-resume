@@ -7,11 +7,6 @@ export interface TimelineText {
   desc: string;
 }
 
-export interface ProjectText {
-  name: string;
-  description: string;
-}
-
 export interface Translation {
   nav: {
     about: string;
@@ -35,7 +30,6 @@ export interface Translation {
   };
   projects: {
     title: string;
-    items: Record<string, ProjectText>;
   };
   contact: {
     title: string;
@@ -130,58 +124,6 @@ const en: Translation = {
   },
   projects: {
     title: 'My Projects',
-    items: {
-      'pengaduan-app': {
-        name: 'Laravel Complaint App',
-        description:
-          'A community complaint platform for Ciganjeng Damai built with Laravel, featuring multi-role authentication (Citizens, Officers, Admins), real-time report tracking, and recap exports.',
-      },
-      'cexcanger-app': {
-        name: 'Kotlin CEXCANGER App',
-        description:
-          'A mobile app for instant foreign currency conversion with up-to-date market rates, a modern interface, and fast native performance.',
-      },
-      'laravel-sida': {
-        name: 'Laravel Asset Data Information System',
-        description:
-          'A web-based Asset Data Information System (SIDA) for recording, inventorying, categorizing, and monitoring company asset depreciation.',
-      },
-      'lelang-ikan': {
-        name: 'PHP Fish Auction (Apriori Data Mining)',
-        description:
-          "A fisheries auction system integrated with the Apriori data-mining algorithm to analyze transaction association patterns in fishermen's auction data.",
-      },
-      'penggajian-app': {
-        name: 'PHP Payroll App',
-        description:
-          'A complete employee payroll system with allowance calculations, attendance deductions, digital payslip generation, and monthly reports.',
-      },
-      'smarthome-iot': {
-        name: 'IoT Smart Home Project',
-        description:
-          'A smart home automation prototype with wireless control of electronic devices, motion and temperature sensors via a microcontroller, and a web interface.',
-      },
-      'laravel-spk': {
-        name: 'Laravel Decision Support System (DSS)',
-        description:
-          'A Decision Support System (DSS) app that uses multi-criteria weighting to recommend the best objective decisions.',
-      },
-      't-hypestor': {
-        name: 'Develop Project T-Hypestor',
-        description:
-          'A web platform for an exclusive apparel and streetwear product catalog with dynamic inventory management and an order cart.',
-      },
-      'github-user-app': {
-        name: 'Kotlin Github User App',
-        description:
-          'A native Android app for searching GitHub accounts, browsing repositories, followers, and user profiles using the GitHub Public REST API and ViewModel.',
-      },
-      'tbl-cargo': {
-        name: 'Develop Project TBL-Cargo',
-        description:
-          'A cargo manifest and logistics tracking system for centralized monitoring of shipment status across regions.',
-      },
-    },
   },
   contact: {
     title: 'Reach Me!',
@@ -246,7 +188,6 @@ const id: Translation = {
   },
   projects: {
     title: 'Proyek Saya',
-    items: {},
   },
   contact: {
     title: 'Hubungi Saya',

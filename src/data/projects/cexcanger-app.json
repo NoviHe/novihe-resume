@@ -1,0 +1,17 @@
+{
+  "name": "Kotlin CEXCANGER App",
+  "nameEn": "Kotlin CEXCANGER App",
+  "description": "Aplikasi mobile konversi nilai tukar mata uang asing secara instan dengan sinkronisasi kurs pasar keuangan terkini, interface modern dan performa native gegas.",
+  "descriptionEn": "A mobile app for instant foreign currency conversion with up-to-date market rates, a modern interface, and fast native performance.",
+  "img": "/assets/img/portfolio/android-kotlin_11zon.png",
+  "techStack": [
+    "Kotlin",
+    "Android SDK",
+    "REST API",
+    "XML UI"
+  ],
+  "order": 20,
+  "category": "kotlin",
+  "categoryLabel": "Android / Kotlin",
+  "featured": true
+}

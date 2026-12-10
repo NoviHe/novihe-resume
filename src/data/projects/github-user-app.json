@@ -1,0 +1,19 @@
+{
+  "name": "Kotlin Github User App",
+  "nameEn": "Kotlin Github User App",
+  "description": "Aplikasi Android native untuk pencarian akun GitHub, navigasi repositori, followers, dan profil pengguna dengan GitHub Public REST API & ViewModel.",
+  "descriptionEn": "A native Android app for searching GitHub accounts, browsing repositories, followers, and user profiles using the GitHub Public REST API and ViewModel.",
+  "img": "/assets/img/portfolio/github-user.png",
+  "githubUrl": "https://github.com/NoviHe/githubUserApp_kotlin",
+  "techStack": [
+    "Kotlin",
+    "GitHub API",
+    "Retrofit",
+    "Glide",
+    "Coroutines"
+  ],
+  "order": 90,
+  "category": "kotlin",
+  "categoryLabel": "Android / Kotlin",
+  "featured": true
+}

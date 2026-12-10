@@ -1,0 +1,18 @@
+{
+  "name": "PHP Penggajian App",
+  "nameEn": "PHP Payroll App",
+  "description": "Sistem informasi penggajian karyawan lengkap dengan penghitungan tunjangan, potongan absensi, generate slip gaji digital, dan laporan bulanan.",
+  "descriptionEn": "A complete employee payroll system with allowance calculations, attendance deductions, digital payslip generation, and monthly reports.",
+  "img": "/assets/img/portfolio/penggajian.PNG",
+  "demoUrl": "http://penggajian.novimovie.xyz/",
+  "techStack": [
+    "PHP",
+    "MySQL",
+    "Bootstrap",
+    "FPDF"
+  ],
+  "order": 50,
+  "category": "php",
+  "categoryLabel": "PHP / Management",
+  "featured": false
+}

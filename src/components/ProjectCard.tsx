@@ -1,4 +1,4 @@
-import type { ProjectItem } from '../data/resumeData';
+import type { ProjectItem } from '../data/projects';
 import { GithubIcon } from './Icons';
 import { useLanguage } from '../i18n/useLanguage';
 
@@ -7,10 +7,9 @@ interface ProjectCardProps {
 }
 
 export const ProjectCard = ({ project }: ProjectCardProps) => {
-  const { t } = useLanguage();
-  const text = t.projects.items[project.id];
-  const name = text?.name ?? project.name;
-  const description = text?.description ?? project.description;
+  const { language, t } = useLanguage();
+  const name = language === 'en' ? project.nameEn : project.name;
+  const description = language === 'en' ? project.descriptionEn : project.description;
   const primaryLink = project.demoUrl || project.githubUrl;
   const hasGithub = Boolean(project.githubUrl);
 
