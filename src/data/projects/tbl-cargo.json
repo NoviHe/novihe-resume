@@ -1,4 +1,7 @@
 {
+  "category": "laravel",
+  "categoryLabel": "Logistics / Web",
+  "featured": false,
   "name": "Develop Project TBL-Cargo",
   "nameEn": "Develop Project TBL-Cargo",
   "description": "Sistem pelacakan manifest kargo dan ekspedisi logistik untuk pemantauan status pengiriman barang antar wilayah secara terpusat.",
@@ -10,8 +13,5 @@
     "MySQL",
     "Admin Dashboard"
   ],
-  "order": 100,
-  "category": "laravel",
-  "categoryLabel": "Logistics / Web",
-  "featured": false
+  "order": 22
 }
