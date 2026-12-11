@@ -1,0 +1,12 @@
+{
+  "name": "Landing Page Movie Website",
+  "nameEn": "Movie Website Landing Page",
+  "description": "NviReview adalah portal katalog film dan serial TV berbasis PHP MVC kustom.",
+  "descriptionEn": "NviReview is a film and TV series catalog portal built on a custom PHP MVC framework.",
+  "img": "/assets/img/portfolio/landing-movie-showcase.webp",
+  "githubUrl": "https://github.com/NoviHe/landing-movie",
+  "techStack": [
+    "PHP"
+  ],
+  "order": 20
+}
