@@ -30,6 +30,8 @@ export interface Translation {
   };
   projects: {
     title: string;
+    closeDetails: string;
+    openDemo: string;
   };
   contact: {
     title: string;
@@ -124,6 +126,8 @@ const en: Translation = {
   },
   projects: {
     title: 'My Projects',
+    closeDetails: 'Close project details',
+    openDemo: 'Open demo',
   },
   contact: {
     title: 'Reach Me!',
@@ -151,7 +155,7 @@ const en: Translation = {
   ui: {
     skip: 'Skip to content',
     screenshot: 'Screenshot of',
-    openProject: 'Open',
+    openProject: 'View details for',
     githubRepo: 'GitHub repository',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
@@ -188,6 +192,8 @@ const id: Translation = {
   },
   projects: {
     title: 'Proyek Saya',
+    closeDetails: 'Tutup detail proyek',
+    openDemo: 'Buka demo',
   },
   contact: {
     title: 'Hubungi Saya',
@@ -215,7 +221,7 @@ const id: Translation = {
   ui: {
     skip: 'Lewati ke konten',
     screenshot: 'Tangkapan layar',
-    openProject: 'Buka',
+    openProject: 'Lihat detail',
     githubRepo: 'Repositori GitHub',
     openMenu: 'Buka menu',
     closeMenu: 'Tutup menu',
