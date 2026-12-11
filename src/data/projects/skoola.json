@@ -1,0 +1,13 @@
+{
+  "name": "Skoola",
+  "nameEn": "Skoola",
+  "description": "Skoola adalah sistem manajemen sekolah dan madrasah lintas jenjang, dari SD/MI sampai SMK/MAK. Portal publik memakai React 19, Inertia, dan Tailwind untuk profil sekolah, berita, pengumuman, serta PPDB multi-jalur. Panel Filament di Laravel 13 menangani data siswa dan guru, kelas, jadwal, presensi, nilai, serta verifikasi pendaftar.",
+  "descriptionEn": "Skoola is a school and madrasah management system designed for all educational levels, ranging from primary (SD/MI) to vocational secondary (SMK/MAK) schools. The public-facing portal built using React 19, Inertia, and Tailwind features school profiles, news, announcements, and a multi-track student admission system (PPDB). Meanwhile, a Filament-based panel within Laravel 13 manages student and teacher data, classes, schedules, attendance, grades, and the verification of applicants.",
+  "img": "/assets/img/portfolio/skoola-showcase.webp",
+  "githubUrl": "https://github.com/NoviHe/Skoola",
+  "techStack": [
+    "Laravel",
+    "Filament"
+  ],
+  "order": 8
+}
