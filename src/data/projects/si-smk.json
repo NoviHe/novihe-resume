@@ -3,7 +3,7 @@
   "nameEn": "SI_SMK",
   "description": "SI_SMK adalah Web Media Informasi Sekolah",
   "descriptionEn": "SI_SMK is a school information web platform.",
-  "img": "/assets/img/portfolio/admin.png",
+  "img": "/assets/img/portfolio/si-smk-showcase.webp",
   "techStack": [
     "PHP",
     "Laravel"
