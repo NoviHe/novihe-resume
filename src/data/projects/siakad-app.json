@@ -1,0 +1,13 @@
+{
+  "name": "Siakad-app",
+  "nameEn": "Siakad-app",
+  "description": "Portal akademik kampus dengan peran admin, dosen, dan mahasiswa. Dibanding repo akademik sebelumnya yang memakai PHP langsung, siakad-app memakai Laravel 8, Livewire 2, dan AdminLTE.",
+  "descriptionEn": "A campus academic portal featuring roles for administrators, lecturers, and students. Unlike the previous academic repository, which relied on raw PHP, this application siakad-app is built using Laravel 8, Livewire 2, and AdminLTE.",
+  "img": "/assets/img/portfolio/siakad-app-showcase.webp",
+  "techStack": [
+    "PHP",
+    "Laravel",
+    "Livewire"
+  ],
+  "order": 10
+}

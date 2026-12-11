@@ -1,0 +1,12 @@
+{
+  "name": "Simple PHP MVC Framework",
+  "nameEn": "Simple PHP MVC Framework",
+  "description": "Ini kerangka kerja MVC PHP murni dengan demo bawaan.",
+  "descriptionEn": "This is a pure PHP MVC framework with a built-in demo.",
+  "img": "/assets/img/portfolio/simple-php-mvc-framework-showcase.webp",
+  "githubUrl": "https://github.com/NoviHe/simple-php-mvc-framework",
+  "techStack": [
+    "PHP"
+  ],
+  "order": 21
+}

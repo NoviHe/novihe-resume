@@ -1,0 +1,14 @@
+{
+  "name": "Email Temp Generator",
+  "nameEn": "Temporary Email Generator",
+  "description": "Aplikasi untuk membuat alamat email sementara atau permanen dan membaca pesan masuk melalui IMAP.",
+  "descriptionEn": "An application for creating temporary or permanent email addresses and reading incoming messages via IMAP.",
+  "img": "/assets/img/portfolio/email-generator-showcase.webp",
+  "githubUrl": "https://github.com/NoviHe/email-generator",
+  "techStack": [
+    "Laravel",
+    "Vue",
+    "Inertia"
+  ],
+  "order": 9
+}

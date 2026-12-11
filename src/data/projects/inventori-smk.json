@@ -1,0 +1,13 @@
+{
+  "name": "Inventori SMK",
+  "nameEn": "Inventori SMK",
+  "description": "Inventori SMK adalah aplikasi manajemen aset dan peminjaman peralatan untuk SMKN 1 Padaherang. Fiturnya mencakup pelacakan stok dan unit berseri, label QR, pengembalian dan denda, pemeliharaan, mutasi ruang, serta stock opname.",
+  "descriptionEn": "SMK Inventory is an asset management and equipment lending application designed for SMKN 1 Padaherang. Its features include tracking of stock and serialized units, QR labeling, handling of returns and fines, maintenance, room-to-room transfers, and physical stock audits.",
+  "img": "/assets/img/portfolio/inventori-smk-showcase.webp",
+  "githubUrl": "https://github.com/NoviHe/InventoriSMK-app",
+  "techStack": [
+    "Laravel",
+    "Livewire"
+  ],
+  "order": 15
+}

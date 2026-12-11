@@ -1,9 +1,9 @@
 {
   "name": "SI_SMK",
   "nameEn": "SI_SMK",
-  "description": "SI_SMK adalah Web Media Informasi Sekolah",
-  "descriptionEn": "SI_SMK is a school information web platform.",
-  "img": "/assets/img/portfolio/admin.png",
+  "description": "SI SMK adalah website informasi publik sekolah dengan CMS admin",
+  "descriptionEn": "SI SMK is a public information website for vocational schools, featuring an admin CMS.",
+  "img": "/assets/img/portfolio/si-smk-showcase.webp",
   "techStack": [
     "PHP",
     "Laravel"

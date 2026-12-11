@@ -1,4 +1,7 @@
 {
+  "category": "iot",
+  "categoryLabel": "IoT / Hardware",
+  "featured": true,
   "name": "IoT Smart Home Project",
   "nameEn": "IoT Smart Home Project",
   "description": "Prototipe sistem otomasi rumah pintar (Smart Home) dengan kontrol perangkat elektronik nirkabel, sensor gerak & suhu via mikrokontroler dan antarmuka web.",
@@ -10,8 +13,5 @@
     "Sensors",
     "WebSockets"
   ],
-  "order": 60,
-  "category": "iot",
-  "categoryLabel": "IoT / Hardware",
-  "featured": true
+  "order": 600
 }

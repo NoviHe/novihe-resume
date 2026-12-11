@@ -1,0 +1,13 @@
+{
+  "name": "WEBSMK",
+  "nameEn": "WEBSMK",
+  "description": "Ini website imitasi SMKN 1 Padaherang yang menggabungkan profil sekolah, berita, pengumuman, dan pendaftaran siswa baru (PPDB). Panel admin mencakup verifikasi pendaftar, pengelolaan konten, presensi, dan nilai siswa.",
+  "descriptionEn": "This is a replica website for SMKN 1 Padaherang, which integrates the school profile, news, announcements, and the new student admission process (PPDB). The admin panel includes features for verifying applicants, managing content, tracking attendance, and handling student grades.",
+  "img": "/assets/img/portfolio/websmk-novi-showcase.webp",
+  "githubUrl": "https://github.com/NoviHe/WEBSMK_NOVI",
+  "techStack": [
+    "PHP",
+    "Laravel"
+  ],
+  "order": 14
+}

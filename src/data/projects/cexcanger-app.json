@@ -1,4 +1,7 @@
 {
+  "category": "kotlin",
+  "categoryLabel": "Android / Kotlin",
+  "featured": true,
   "name": "Kotlin CEXCANGER App",
   "nameEn": "Kotlin CEXCANGER App",
   "description": "Aplikasi mobile konversi nilai tukar mata uang asing secara instan dengan sinkronisasi kurs pasar keuangan terkini, interface modern dan performa native gegas.",
@@ -10,8 +13,5 @@
     "REST API",
     "XML UI"
   ],
-  "order": 20,
-  "category": "kotlin",
-  "categoryLabel": "Android / Kotlin",
-  "featured": true
+  "order": 1000
 }
