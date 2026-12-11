@@ -1,0 +1,12 @@
+{
+  "name": "Akademik",
+  "nameEn": "Akademik",
+  "description": "Akademik adalah sistem informasi kampus berbasis PHP, MySQL, dan Bootstrap.",
+  "descriptionEn": "Akademik is a campus information system based on PHP, MySQL, and Bootstrap.",
+  "img": "/assets/img/portfolio/akademik-showcase.webp",
+  "techStack": [
+    "PHP",
+    "MySQL"
+  ],
+  "order": 16
+}
